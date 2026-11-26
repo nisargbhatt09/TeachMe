@@ -1,12 +1,13 @@
 # teachme
 
-A teaching skill for [Hermes Agent](https://github.com/NousResearch/hermes-agent) —
-and a plain `SKILL.md`, so it drops into any agent that accepts one.
+An agent skill in one markdown file. Give it to any agent that can read a skill
+file, a rules file, or a system prompt, and it teaches a topic instead of
+summarising it.
 
-You type `/teachme <topic>` and get a complete lesson instead of a wall of text: a
-short summary, the order the ideas have to be learned in, one worked example before
-any theory, the subtopics with their failure modes, a picture chosen to match the
-shape of the idea, and a quiz whose answers you only see after you've tried.
+You ask for a topic and get a complete lesson: a short summary, the order the
+ideas have to be learned in, one worked example before any theory, the subtopics
+with their failure modes, a picture chosen to match the shape of the idea, and a
+quiz whose answers you only see after you have tried.
 
 The skill's job is to decide *how* to teach before it starts writing. Two inputs
 drive that: what the request is actually asking for, and what the idea is made of.
@@ -47,27 +48,38 @@ Three findings shaped the rest:
 - **Retrieval practice** beats rereading at a delay even though learners feel less
   confident: 61% vs 40% recall after one week
   ([Roediger & Karpicke, 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/)). Hence a
-  quiz, answers hidden until after the attempt.
+  quiz, with the answers hidden until after the attempt.
 
 ## Install
 
-Hermes Agent:
-
-```bash
-git clone https://github.com/<you>/hermes-teachme.git /tmp/teachme
-mkdir -p ~/.hermes/skills/research
-cp -R /tmp/teachme ~/.hermes/skills/research/teachme
-rm -rf ~/.hermes/skills/research/teachme/.git
-```
-
-Then `/reload-skills` in the CLI (bots pick it up after a gateway restart) and use it:
+There is nothing to build. `SKILL.md` is the skill;
+`references/visual-devices.md` holds the drawing templates it points at.
 
 ```
-/teachme basics of reinforcement learning
+git clone https://github.com/nisargbhatt09/TeachMe.git
 ```
 
-Other agents: `SKILL.md` is self-contained prose. Drop it into your skills directory,
-or paste it into a project rules file, and point the model at it.
+Then, depending on the agent:
+
+```
+# agents that load skills from a directory (Claude Code, and others with this layout)
+mkdir -p ~/.claude/skills
+cp -R TeachMe ~/.claude/skills/teachme
+rm -rf ~/.claude/skills/teachme/.git
+
+# agents configured with a rules or instructions file
+cat TeachMe/SKILL.md >> AGENTS.md        # or .cursor/rules, project rules, etc.
+
+# a plain chat bot: paste SKILL.md into the system prompt
+```
+
+Invoke it however your agent reaches skills: `/teachme basics of reinforcement
+learning` if skill names become commands, or "teach me basics of reinforcement
+learning" if skills load by description. If the agent caches its skill index at
+startup, begin a new session.
+
+If an agent runs several isolated profiles, each with its own skills directory,
+copy the folder into each one — or only into the ones you want teaching with.
 
 ## What a lesson contains
 
@@ -81,7 +93,7 @@ or paste it into a project rules file, and point the model at it.
 ```
 
 Numbers in a lesson are computed or fetched during the session, not recalled — the
-skill's own rule, and the reason the examples read like `N=8192 → 1,073.7 MB` rather
+skill's own rule, and the reason examples read like `N=8192 -> 1,073.7 MB` rather
 than "quite large".
 
 ## Limits
@@ -92,8 +104,8 @@ than "quite large".
   interventions.
 - Choosing the lesson shape is judgement, not code. The derivation table makes it
   consistent; it cannot make it inspired.
-- Visuals are ASCII by design, so they survive a terminal and a Telegram message.
-  They are not a substitute for a real diagram when you need one.
+- Visuals are ASCII by design, so they survive a terminal, a chat client and a
+  markdown renderer. They are not a substitute for a real diagram when you need one.
 - The quiz tests what the lesson taught. It is not an assessment.
 
 ## Licence

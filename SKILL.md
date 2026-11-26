@@ -2,13 +2,11 @@
 name: teachme
 description: "Teach any topic at the learner's level with diagrams, quiz."
 version: 0.1.0
-author: Nisarg Bhatt (nisargbhatt09), Hermes Agent
+author: Nisarg Bhatt (nisargbhatt09)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
-    tags: [teaching, learning, explanation, pedagogy, diagrams, quiz]
-    related_skills: [technical-explanation]
+  tags: [teaching, learning, explanation, pedagogy, diagrams, quiz]
 ---
 
 # Teach Me
@@ -20,7 +18,7 @@ fixed template. This skill does not write documents or slides; it teaches in cha
 
 ## When to Use
 
-- `/teachme <topic>` or "teach me X", "explain X properly", "I want to learn X"
+- `/teachme <topic>`, or "teach me X", "explain X properly", "I want to learn X"
 - A follow-up "go deeper on <subtopic>" — rerun this skill scoped to that subtopic
 - Don't use for: a one-line definition (just answer it), a document or deck
   (`docx`/`powerpoint`), or a coding task in the same message.
@@ -178,7 +176,7 @@ decoration. A visual that could be replaced by re-reading a sentence is not a
 visual — cut it.
 
 ASCII in a fenced code block, ≤12 boxes, ≤80 columns, so it survives the CLI and
-Telegram. Ready-made templates for every device above:
+a chat client. Ready-made templates for every device above:
 `references/visual-devices.md`.
 
 Specimen (the shape to copy):
@@ -209,8 +207,8 @@ Specimen (the shape to copy):
             └──────────────────┘
 ```
 
-Tables go in code blocks with fixed-width columns too — Telegram does not
-render markdown tables, and the CLI prints literal pipes and dashes.
+Tables go in code blocks with fixed-width columns too — many chat surfaces do not
+render markdown tables, and a plain terminal prints literal pipes and dashes.
 
 ## Step 5 — The quiz
 
@@ -234,9 +232,9 @@ render markdown tables, and the CLI prints literal pipes and dashes.
 ## Step 6 — Register
 
 - Their lingo, their language, their level. No vocabulary upgrades.
-- On a plain terminal surface, markdown emphasis prints literally: rely on
-  headings, blank lines and indentation for structure. On Telegram/desktop,
-  bold the load-bearing claim in each paragraph — not every other phrase.
+- On a plain-text surface, markdown emphasis prints literally: rely on headings,
+  blank lines and indentation for structure. Where markdown renders, bold the
+  load-bearing claim in each paragraph — not every other phrase.
 - No filler ("let's dive in", "great question"), no process narration, no
   restating the request back.
 - Ground facts: any figure, date, benchmark or paper name comes from a
